@@ -1,0 +1,29 @@
+<!-- Subsequent reminder template values use escaped Apps Script scriptlets. -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body style="margin:0;padding:24px;background-color:#f3f4f6;font-family:Arial,sans-serif;color:#1f2937;">
+    <div style="max-width:560px;margin:0 auto;padding:28px;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:8px;">
+      <p style="margin:0 0 16px;font-size:16px;">Dear <?= recipientName ?>,</p>
+      <p style="margin:0 0 12px;font-size:16px;line-height:1.5;">
+        This is the <? if (isFinalReminder) { ?>
+        <span style="color: rgb(208, 2, 27);"><b><?= reminderLabel ?></b></span>
+        <? } else { ?><strong><?= reminderLabel ?></strong><? } ?> reminder for you to take immediate action to arrange the
+        <strong><?= category ?></strong> for this Vehicle: <strong><?= title ?></strong><? if (vehicleNumber) { ?>
+        (Vehicle number: <strong><?= vehicleNumber ?></strong>)<? } ?>.
+      </p>
+      <p style="margin:0 0 12px;font-size:16px;line-height:1.5;">
+        Due date: <strong><?= dueDate ?></strong>
+      </p>
+      <p style="margin:0 0 20px;font-size:16px;line-height:1.5;">
+        Once the <strong><?= emailTitleLowerCase ?></strong> is done, please update 'Due Date' via
+        <a href="<?= listUrl ?>" target="_blank" rel="noopener">this Microsoft List link</a>.
+      </p>
+      <p style="margin:0;color:#6b7280;font-size:13px;">This is an automated reminder.</p>
+      <p style="margin:8px 0 0;color:#6b7280;font-size:13px;">Replies to this message are not monitored.</p>
+    </div>
+  </body>
+</html>
